@@ -1,0 +1,21 @@
+<div class="container">
+    <h1 class="my-3">New game</h1>
+    
+    <div class="row justify-content-between">
+        <% @letters.each do |letter| %>
+            <div class="col m-3 py-2 bg-success shadow fs-2 fw-bolder text-light text-center 
+                align-middle rounded" style="font-family: 'Courier New';">
+                <%= letter %>
+            </div>
+        <% end %>
+    </div>
+    <form action="/score" method="score" data-turbo="false" class="mt-3">
+        <%= hidden_field_tag :letters, value = @letters.join('') %>
+        <label id="label" for="word_guess" class="form-label">What is the longest word you can find?</label>
+        <div class="input-group input-group-lg">
+            <input id="input-user" class="form-control" name="word">
+            <button class="btn btn-primary" type="submit">Play</button>
+        </div>
+    </form>
+
+</div>
